@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="livros_por_autor" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="782" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20"
+              uuid="b086a4d6-df68-4b1b-a83d-a8d912d71591">
+    <queryString>
+        <![CDATA[
+            SELECT autor_nome, titulo, editora, edicao, ano_publicacao, valor, assuntos
+            FROM vw_relatorio_livros_autores_assuntos
+            ORDER BY autor_nome, titulo
+        ]]>
+    </queryString>
+    <field name="autor_nome" class="java.lang.String"/>
+    <field name="titulo" class="java.lang.String"/>
+    <field name="editora" class="java.lang.String"/>
+    <field name="edicao" class="java.lang.Integer"/>
+    <field name="ano_publicacao" class="java.lang.String"/>
+    <field name="valor" class="java.math.BigDecimal"/>
+    <field name="assuntos" class="java.lang.String"/>
+    <group name="AutorGroup">
+        <groupExpression><![CDATA[$F{autor_nome}]]></groupExpression>
+        <groupHeader>
+            <band height="28">
+                <textField>
+                    <reportElement mode="Opaque" x="0" y="4" width="782" height="22" backcolor="#D9EAF7" uuid="dbe61f18-2153-4990-9426-a8abf785fa8b"/>
+                    <textElement verticalAlignment="Middle">
+                        <font size="12" isBold="true"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA["Autor: " + $F{autor_nome}]]></textFieldExpression>
+                </textField>
+            </band>
+        </groupHeader>
+    </group>
+    <title>
+        <band height="45">
+            <staticText>
+                <reportElement x="0" y="0" width="782" height="30" uuid="ac7b1afd-96ad-41ad-bc17-02482298ce29"/>
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Relatorio de Livros por Autor]]></text>
+            </staticText>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="24">
+            <staticText><reportElement x="0" y="0" width="190" height="20" uuid="1c0e0e57-1ea2-47f9-b1e3-fd77085d8726"/><textElement><font isBold="true"/></textElement><text><![CDATA[Titulo]]></text></staticText>
+            <staticText><reportElement x="190" y="0" width="130" height="20" uuid="1e664ebf-8306-4f78-b4cf-0eae26eec6df"/><textElement><font isBold="true"/></textElement><text><![CDATA[Editora]]></text></staticText>
+            <staticText><reportElement x="320" y="0" width="55" height="20" uuid="e0413a8c-0f7a-4ccc-9a5c-55be5edcb936"/><textElement><font isBold="true"/></textElement><text><![CDATA[Edicao]]></text></staticText>
+            <staticText><reportElement x="375" y="0" width="55" height="20" uuid="62f2e3f0-57f5-4d92-820f-7e5de893d670"/><textElement><font isBold="true"/></textElement><text><![CDATA[Ano]]></text></staticText>
+            <staticText><reportElement x="430" y="0" width="85" height="20" uuid="f0899735-3493-4505-9965-9111775d9742"/><textElement><font isBold="true"/></textElement><text><![CDATA[Valor]]></text></staticText>
+            <staticText><reportElement x="515" y="0" width="267" height="20" uuid="d6dcbe37-e941-49f6-b283-45bbfd3b9c98"/><textElement><font isBold="true"/></textElement><text><![CDATA[Assuntos]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="22">
+            <textField><reportElement x="0" y="0" width="190" height="18" uuid="55fb48bc-302e-42dc-95fc-6ac119441497"/><textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression></textField>
+            <textField><reportElement x="190" y="0" width="130" height="18" uuid="6ad02d56-c32d-4311-8775-9216f6c4166e"/><textFieldExpression><![CDATA[$F{editora}]]></textFieldExpression></textField>
+            <textField><reportElement x="320" y="0" width="55" height="18" uuid="782e687b-7ef7-44d7-8902-b908d8da4031"/><textFieldExpression><![CDATA[$F{edicao}]]></textFieldExpression></textField>
+            <textField><reportElement x="375" y="0" width="55" height="18" uuid="a372b9fa-a2d8-4304-bba0-049d84f0b752"/><textFieldExpression><![CDATA[$F{ano_publicacao}]]></textFieldExpression></textField>
+            <textField pattern="R$ #,##0.00"><reportElement x="430" y="0" width="85" height="18" uuid="a9d0db7b-1da9-4c92-8c1e-b7d0c995268d"/><textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression></textField>
+            <textField><reportElement x="515" y="0" width="267" height="18" uuid="87d72db2-8911-4f8d-8794-01f8798f90cb"/><textFieldExpression><![CDATA[$F{assuntos}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+</jasperReport>
